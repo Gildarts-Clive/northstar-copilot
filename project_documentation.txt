@@ -1,0 +1,108 @@
+NORTHSTAR SALES PROPOSAL AGENT - PROJECT DOCUMENTATION
+======================================================
+
+1. PROJECT OVERVIEW
+-------------------
+The Northstar Sales Proposal Agent is a high-fidelity interactive prototype designed to simulate an "Agentic" workflow within Microsoft 365 Copilot. Unlike traditional chatbots that only respond to text, this Agent proactively orchestrates tasks across multiple simulated applications (Outlook, CRM, and Word) to automate the sales proposal generation process.
+
+The project demonstrates:
+- Cross-application context switching (Outlook -> CRM -> Word).
+- "Vibe-coded" User Experience (premium aesthetics, glassmorphism, fluid animations).
+- Transparent AI reasoning (visualizing the agent's "thought chain").
+- Interactive simulated environments.
+
+2. TECHNOLOGY STACK
+-------------------
+The project is built using a modern frontend stack to ensure high performance and a premium feel.
+
+- Framework: Next.js 15 (App Router)
+  - Used for the application shell, routing, and server-side rendering capabilities.
+- Styling: Tailwind CSS v4
+  - utilized for utility-first styling, enabling rapid UI development with a consistent design system.
+- Animation: Framer Motion
+  - Critical for the "Agentic" feel. Used for complex layout transitions, the "breathing" agent sidebar, and smooth interface interactions.
+- Icons: Lucide React
+  - Provides a consistent, clean icon set used throughout the application simulated interfaces.
+- Language: TypeScript
+  - Ensures type safety and code maintainability across the component architecture.
+
+3. ARCHITECTURE & DIRECTORY STRUCTURE
+-------------------------------------
+The project follows a standard Next.js App Router structure, simulated to look like a single-page M365 environment.
+
+/app
+  - page.tsx: The massive orchestrator. It holds the "State Machine" for the entire narrative. It manages the current view (Outlook/CRM/Word) and the Agent's stage in the workflow.
+  - layout.tsx: Defines the root layout, including fonts (Inter) and global styles.
+  - globals.css: Imports Tailwind directives and resets.
+
+/components
+  /apps (Simulated Application Views)
+    - Outlook.tsx: Simulates the email client. Contains logic for selecting emails and triggering the agent via the "Draft with Copilot" button.
+    - CRM.tsx: Simulates a Dynamics 365/Salesforce dashboard. Contains interactive cards for Opportunity details, contacts, and deal stats.
+    - Word.tsx: Simulates the document editor. Features a streaming text effect for the proposal generation and an interactive ribbon toolbar.
+
+  /copilot (The Agent Interface)
+    - CopilotSidebar.tsx: The persistent sidebar. It handles:
+      - The "Thinking" animation state (rotating gradients).
+      - The chat history display.
+      - Rendering "Thought Chains" using the ThoughtStep component.
+    - ThoughtStep.tsx: A small component that animates individual reasoning steps (e.g., "Checking CRM...") just like the real M365 Copilot.
+
+  /ui (Shared Components)
+    - Toast.tsx: A custom notification system that provides visual feedback (e.g., "Email Sent", "Bold Applied") to make the simulation feel responsive and alive.
+
+4. DETAILED COMPONENT EXPLANATIONS
+----------------------------------
+
+A. Agent State Machine (app/page.tsx)
+   Instead of a real backend, the app uses a `simStep` state variable (0 to 5) to progress the narrative:
+   - Step 0 (Inbox): User sees the RFP email.
+   - Step 1 (Thinking): User clicks "Draft". Agent enters "Thinking" mode.
+   - Step 2 (CRM Scan): App auto-navigates to CRM view. Agent "scans" data.
+   - Step 3 (Planning): Agent proposes a plan in the sidebar.
+   - Step 4 (Drafting): App auto-navigates to Word. Agent streams simulated text.
+   - Step 5 (Done): Document is ready for user refinement.
+
+B. Copilot Sidebar (components/copilot/CopilotSidebar.tsx)
+   This is the "face" of the AI.
+   - Visuals: Uses a backdrop-blur (glassmorphism) effect to feel distinct from the apps.
+   - Animations: When `isThinking` is true, a conic-gradient spinner activates. This helps user trust that the agent is "working".
+   - Adaptive Cards: It renders simulating "Proposed Plan" cards that allow the user to confirm actions before the agent proceeds.
+
+C. Outlook View (components/apps/Outlook.tsx)
+   - Features a list of simulated emails.
+   - The "Draft with Copilot" button is the primary trigger for the demo scenario.
+   - clearly marked "Active" states for selected emails.
+
+D. CRM View (components/apps/CRM.tsx)
+   - A dashboard layout showing "Acme Corp" data.
+   - Interactivity: User can click on metrics like "Est. Value" or "Close Date" to see drill-down toasts.
+   - Purpose: Demonstrates that the Agent has access to structured enterprise data, not just text.
+
+E. Word View (components/apps/Word.tsx)
+   - The "Canvas" for the output.
+   - Streaming Effect: The text content isn't static; it is revealed character-by-character to simulate an LLM generating text in real-time.
+   - Toolbar: Interactive buttons (Bold, Italic, Share) that visual toggle state, proving the mock interface is usable.
+
+5. AESTHETICS & "VIBE-CODING"
+-----------------------------
+The project prioritizes "Vibes"—the feeling of using high-end software.
+- Shadows: Deep, multi-layered shadows on cards and sidebars depth.
+- Color: Uses a professional Indigo/Blue palette (`from-indigo-600 to-purple-600`) for the Agent brand.
+- Motion: No sudden jumps. Everything flows. The sidebar slides in, messages fade up, and the 'thoughts' stagger in one by one.
+
+6. SETUP & RUNNING
+------------------
+1. Clone the repository.
+2. Run `npm install` to grab dependencies (Next.js, Framer Motion, Lucide).
+3. Run `npm run dev` to start the local server.
+4. Open `http://localhost:3001` in your browser.
+
+7. FUTURE EXTENSIBILITY
+-----------------------
+While this is a prototype, the structure allows for expansion:
+- Real Backend: The `onSendMessage` function in the Sidebar can be connected to a real Vercel SDK AI response.
+- More Apps: A `Teams.tsx` or `Excel.tsx` view can be added to the `/apps` folder and routed via the `activeApp` state in `page.tsx`.
+
+======================================================
+END OF DOCUMENTATION
