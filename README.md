@@ -1,4 +1,4 @@
-# Northstar Sales Proposal Agent 🤖✨
+# Northstar Copilot Agent 🤖✨
 
 ![Project Status](https://img.shields.io/badge/Status-Prototype-blue)
 ![Tech Stack](https://img.shields.io/badge/Stack-Next.js_15_|_Tailwind_v4_|_Framer_Motion-black)
